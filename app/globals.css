@@ -1,0 +1,128 @@
+@import "@fontsource/source-serif-4/500.css";
+@import "@fontsource/source-serif-4/600.css";
+@import "@fontsource/source-serif-4/700.css";
+@import "@fontsource/public-sans/400.css";
+@import "@fontsource/public-sans/500.css";
+@import "@fontsource/public-sans/600.css";
+@import "@fontsource/public-sans/700.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Source Serif 4", serif;
+  --font-body: "Public Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #0e1b2e;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #e8a33d;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Signature element #1: the lift line ----
+   A nod to the diagonal lift-arm of an "asansörlü nakliyat" truck —
+   the single most recognizable visual in this exact service category
+   in Turkey. Used as a structural accent: behind the hero headline,
+   as a section-transition divider, and as a card corner mark. */
+
+.lift-line {
+  position: absolute;
+  width: 3px;
+  background: linear-gradient(180deg, #e8a33d 0%, rgba(232, 163, 61, 0) 100%);
+  transform: rotate(28deg);
+  border-radius: 2px;
+}
+
+.lift-divider {
+  position: relative;
+  height: 64px;
+  overflow: hidden;
+}
+
+.lift-divider::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  bottom: 0;
+  width: 2px;
+  height: 120px;
+  background: #e8a33d;
+  opacity: 0.35;
+  transform: rotate(28deg);
+}
+
+.lift-divider::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  bottom: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e8a33d;
+  transform: translateX(-3.5px);
+}
+
+/* ---- Signature element #2: the seal ----
+   An official-document stamp: double ring, serif numerals, faint
+   rotation — used for certifications, stats, and "doğrulanmış" marks,
+   echoing the K1/K3 belgeleri and sigorta seals this industry runs on. */
+
+.seal {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  border: 1.5px solid #e8a33d;
+  box-shadow: 0 0 0 4px rgba(232, 163, 61, 0.12);
+  transform: rotate(-3deg);
+  font-family: var(--font-mono);
+}
+
+.seal::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(232, 163, 61, 0.55);
+}
+
+.seal-sm {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.bg-grain {
+  background-image: radial-gradient(rgba(14, 27, 46, 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
